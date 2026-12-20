@@ -78,9 +78,9 @@ Order dates run from 2016-09-04 to 2018-10-17. All money is Brazilian reais (BRL
 
 ![Dashboard overview](charts/dashboard_overview.png)
 
-This is a dashboard built in Python with matplotlib (`src/build_dashboard.py`), not a Power BI screenshot. It reads the same Olist files and runs the same calculations as `src/analysis.py`, so the numbers on the image are the numbers in the table at the top of this README: revenue, average order value, median delivery days, late delivery rate and mean review score across the top, then the monthly trend, top categories, late delivery by state and review score by delay underneath. Running the script regenerates the image at 200 dpi.
+One page for the whole report: revenue, average order value, median delivery days, late delivery rate and mean review score across the top, then the monthly revenue and order trend, the top categories by revenue, late delivery by state against the national rate, and review score by delivery delay underneath. The figures on the image are the ones in the table at the top of this README.
 
-The Power BI version of the same report is documented in `powerbi/`: the star schema and relationships, the real DAX measures in `powerbi/dax_measures.dax`, and the page-by-page build steps. That folder is the blueprint for rebuilding this dashboard in Power BI Desktop; the Python image above is what runs in this repository.
+The Power BI version of the same report is documented in `powerbi/`: the star schema and relationships, the DAX measures in `powerbi/dax_measures.dax`, and the page-by-page build steps. That folder is the blueprint for rebuilding this dashboard in Power BI Desktop.
 
 ## Repository layout
 

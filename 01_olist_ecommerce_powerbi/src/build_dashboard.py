@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Render a one-page BI dashboard image from the Olist data.
+"""Render the one-page dashboard image for this project.
 
-This is a Python (matplotlib) dashboard, not a Power BI screenshot. It is built
-from the same files and the same calculations as src/analysis.py, so the numbers
-on the image match outputs/summary_metrics.json and the README.
+Reads the same files and runs the same calculations as src/analysis.py, so the
+numbers on the image match outputs/summary_metrics.json and the README.
 
     python src/download_data.py
     python src/build_dashboard.py    # writes charts/dashboard_overview.png
@@ -88,8 +87,7 @@ def main() -> None:
              fontsize=19, fontweight="bold", color=INK)
     fig.text(0.035, 0.912,
              f"{n_orders:,} orders  |  {o['order_purchase_timestamp'].min():%b %Y} to "
-             f"{o['order_purchase_timestamp'].max():%b %Y}  |  Olist public dataset  |  "
-             "dashboard built in Python (matplotlib)",
+             f"{o['order_purchase_timestamp'].max():%b %Y}  |  Olist public dataset",
              fontsize=9.5, color=MUTED)
 
     cards = [
@@ -169,8 +167,7 @@ def main() -> None:
                  fontsize=7.5, color="white")
 
     fig.text(0.035, 0.012,
-             "Source: Olist Brazilian E-Commerce Public Dataset (Kaggle). Chart and cards rendered by "
-             "src/build_dashboard.py from the same calculations as src/analysis.py.",
+             "Source: Olist Brazilian E-Commerce Public Dataset (Kaggle).",
              fontsize=7.5, color="#8a97a8")
 
     out = CHARTS / "dashboard_overview.png"
