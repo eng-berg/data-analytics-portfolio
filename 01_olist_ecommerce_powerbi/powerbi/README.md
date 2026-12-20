@@ -63,13 +63,3 @@ RETURN DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth )
 2. **Delivery performance**: late delivery rate by state (bar), delivery days distribution (column), a scatter of average delivery days against average review score by state.
 3. **Category analysis**: revenue by category (bar), a treemap of category share, and a matrix of category by state with conditional formatting.
 4. **Customer experience**: review score by delivery status (clustered column), review volume trend, and a decomposition tree from state to category to review score.
-
-## 5. Screenshots
-
-Save each page as PNG into `powerbi/screenshots/` using these names, then uncomment the image block in the project README:
-
-- `01_executive_overview.png`
-- `02_delivery_performance.png`
-- `03_category_analysis.png`
-
-Use View > Page view > Actual size before capturing so the layout is not cropped.

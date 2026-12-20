@@ -74,17 +74,13 @@ Order dates run from 2016-09-04 to 2018-10-17. All money is Brazilian reais (BRL
 
 ![Payment method mix](charts/06_payment_method_mix.png)
 
-## Power BI dashboard
+## Dashboard
 
-The Power BI report uses a star schema built from the same files: `orders` and `order_items` as facts, with `customers`, `products`, `sellers`, `payments`, `reviews` and a date table around them. `powerbi/README.md` lists the relationships, the page layout and the build steps, and `powerbi/dax_measures.dax` contains the DAX measures (revenue, AOV, on-time rate, average delivery days, review score, month-over-month growth).
+![Dashboard overview](charts/dashboard_overview.png)
 
-The screenshots go in `powerbi/screenshots/`. Drop your images in with the names below and uncomment the block.
+This is a dashboard built in Python with matplotlib (`src/build_dashboard.py`), not a Power BI screenshot. It reads the same Olist files and runs the same calculations as `src/analysis.py`, so the numbers on the image are the numbers in the table at the top of this README: revenue, average order value, median delivery days, late delivery rate and mean review score across the top, then the monthly trend, top categories, late delivery by state and review score by delay underneath. Running the script regenerates the image at 200 dpi.
 
-<!--
-![Executive overview](powerbi/screenshots/01_executive_overview.png)
-![Delivery performance](powerbi/screenshots/02_delivery_performance.png)
-![Category analysis](powerbi/screenshots/03_category_analysis.png)
--->
+The Power BI version of the same report is documented in `powerbi/`: the star schema and relationships, the real DAX measures in `powerbi/dax_measures.dax`, and the page-by-page build steps. That folder is the blueprint for rebuilding this dashboard in Power BI Desktop; the Python image above is what runs in this repository.
 
 ## Repository layout
 
@@ -93,8 +89,9 @@ The screenshots go in `powerbi/screenshots/`. Drop your images in with the names
 ├── src/download_data.py     download the eight CSVs into data/raw/
 ├── src/analysis.py          the Python analysis, writes charts/ and outputs/
 ├── src/run_sql.py           build SQLite and run sql/business_kpis.sql
+├── src/build_dashboard.py   renders charts/dashboard_overview.png
 ├── sql/business_kpis.sql    six KPI queries
-├── powerbi/                 data model, DAX measures, screenshot slot
+├── powerbi/                 data model, DAX measures, build guide
 ├── data/sample/             3,000-row samples of each file (committed)
 ├── charts/                  PNG charts produced by analysis.py
 └── outputs/                 CSV tables and summary_metrics.json
@@ -107,6 +104,7 @@ pip install -r requirements.txt
 python src/download_data.py     # downloads the eight CSVs (about 60 MB)
 python src/analysis.py          # charts/ and outputs/
 python src/run_sql.py           # builds data/olist.db and runs the SQL
+python src/build_dashboard.py   # renders charts/dashboard_overview.png
 ```
 
 If `data/raw/` is empty the scripts fall back to the 3,000-row samples in `data/sample/` and print a warning. The numbers will then differ from the ones above; the sample exists so the code runs straight after cloning.

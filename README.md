@@ -34,7 +34,7 @@ python src/download_data.py
 python src/analysis.py
 ```
 
-Project 3 additionally builds its Excel workbook with `python src/build_workbook.py`. Project 1's Power BI report is documented in `powerbi/` (data model, DAX measures, page layout) with a slot for the dashboard screenshots.
+Project 3 additionally builds its Excel workbook with `python src/build_workbook.py`, and project 1 renders its dashboard image with `python src/build_dashboard.py`. Project 1's Power BI report is documented in `powerbi/` (data model, DAX measures, page layout) so it can be rebuilt in Power BI Desktop.
 
 ## Notes on the work
 
