@@ -434,6 +434,8 @@ def build() -> Path:
     ws["A4"] = "Metric"
     ws["B4"] = "Value"
     style_header(ws, 4, 1, 2)
+    ws.column_dimensions["A"].width = 30
+    ws.column_dimensions["B"].width = 18
     for i, (label, formula, fmt) in enumerate(kpis):
         row = 5 + i
         ws.cell(row=row, column=1, value=label).font = Font(bold=True)
@@ -450,6 +452,7 @@ def build() -> Path:
                   min_row=rev_first - 1, max_row=rev_total - 1), titles_from_data=True)
     region_chart.set_categories(
         Reference(wb["Region_Category"], min_col=1, min_row=rev_first, max_row=rev_total - 1))
+    region_chart.y_axis.numFmt = '#,##0'
     region_chart.height, region_chart.width = 8, 16
     region_chart.legend = None
     ws.add_chart(region_chart, "D4")
@@ -462,6 +465,7 @@ def build() -> Path:
                   max_col=1 + len(categories)), from_rows=True, titles_from_data=False)
     cat_chart.set_categories(
         Reference(wb["Region_Category"], min_col=2, max_col=1 + len(categories), min_row=rev_first - 1))
+    cat_chart.y_axis.scaling.min = 0
     cat_chart.height, cat_chart.width = 8, 14
     cat_chart.legend = None
     ws.add_chart(cat_chart, "D21")
@@ -486,6 +490,15 @@ def build() -> Path:
         ws.cell(row=r_, column=6).number_format = MONEY
     for i, w in enumerate([12, 15, 14, 13, 12, 14], start=1):
         ws.column_dimensions[get_column_letter(i)].width = w
+
+    # print setup: landscape, fit to one page wide, so the sheets print and
+    # export to PDF without splitting columns across pages
+    for sheet in wb.worksheets:
+        sheet.page_setup.orientation = "landscape"
+        sheet.page_setup.fitToWidth = 1
+        sheet.page_setup.fitToHeight = 0
+        sheet.sheet_properties.pageSetUpPr.fitToPage = True
+        sheet.print_options.horizontalCentered = True
 
     wb.calculation.fullCalcOnLoad = True
     wb.save(OUTFILE)
