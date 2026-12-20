@@ -1,0 +1,16 @@
+{
+  "queries_executed": 12,
+  "total_revenue_brl": 15944480.57,
+  "top_category": "health_beauty",
+  "top_category_share_pct": 9.26,
+  "top_quartile_seller_revenue_share_pct": 87.1,
+  "fastest_state": "SP",
+  "slowest_state": "AM",
+  "slowest_state_avg_days": 26.43,
+  "national_avg_delivery_days": 17.89,
+  "champions_pct_of_customers": 0.01,
+  "champions_revenue_brl": 11348.07,
+  "one_order_customer_pct": 96.88,
+  "orders_without_review": 768,
+  "underperforming_sellers": 20
+}

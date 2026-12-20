@@ -1,0 +1,28 @@
+{
+  "dataset_rows": {
+    "orders": 99441,
+    "order_items": 112650,
+    "payments": 103886,
+    "reviews": 99224,
+    "customers": 99441,
+    "products": 32951,
+    "sellers": 3095
+  },
+  "period": {
+    "first_order": "2016-09-04",
+    "last_order": "2018-10-17"
+  },
+  "orders": 99441,
+  "delivered_orders": 96470,
+  "revenue_brl": 16008872.12,
+  "average_order_value_brl": 160.99,
+  "median_delivery_days": 10.22,
+  "late_delivery_rate": 0.0811,
+  "mean_review_score": 4.086,
+  "share_of_5_star_reviews": 0.5778,
+  "top_category": "health_beauty",
+  "top_category_revenue_brl": 1258681.34,
+  "top_state_by_orders": "SP",
+  "worst_late_state": "CE",
+  "data_source": "full dataset"
+}

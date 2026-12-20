@@ -1,0 +1,7 @@
+segment,customers,avg_spend,revenue,pct_customers,avg_orders
+Loyal high value,15821,309.59,4897973.56,16.46,1.08
+At risk (high value),14941,314.54,4699571.32,15.55,1.06
+Regular,19459,156.52,3045672.26,20.25,1.05
+Hibernating,23497,73.16,1718988.62,24.45,1.01
+New / promising,22363,73.13,1635318.29,23.27,1.0
+Champions,14,810.58,11348.07,0.01,6.36

@@ -1,0 +1,36 @@
+{
+  "raw_rows_read": 10800,
+  "clean_transactions": 9994,
+  "dropped_rows": 806,
+  "date_range": [
+    "2015-01-03",
+    "2018-12-30"
+  ],
+  "orders": 5009,
+  "customers": 793,
+  "products": 1862,
+  "revenue_usd": 2297200.86,
+  "profit_usd": 286397.02,
+  "overall_margin": 0.1247,
+  "avg_order_value_usd": 458.61,
+  "avg_discount": 0.1562,
+  "best_month": "2018-11",
+  "best_month_revenue_usd": 118447.82,
+  "worst_month": "2015-02",
+  "best_region": "West",
+  "worst_region": "Central",
+  "best_region_margin": 0.1494,
+  "worst_region_margin": 0.0792,
+  "best_subcategory": "Copiers",
+  "loss_making_subcategories": [
+    "Tables",
+    "Bookcases",
+    "Supplies"
+  ],
+  "loss_making_subcategory_profit_usd": -22387.14,
+  "margin_at_zero_discount": 0.2951,
+  "margin_at_40_plus_discount": -0.774,
+  "revenue_2015_usd": 484247.5,
+  "revenue_2018_usd": 733215.26,
+  "data_source": "full dataset"
+}

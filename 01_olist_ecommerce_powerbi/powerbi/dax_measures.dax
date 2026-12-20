@@ -1,0 +1,58 @@
+// Measures for the Olist Power BI report.
+// Table names assume the model described in powerbi/README.md.
+
+Total Revenue = SUM ( payments[payment_value] )
+
+Total Orders = DISTINCTCOUNT ( orders[order_id] )
+
+Delivered Orders =
+CALCULATE ( [Total Orders], orders[order_status] = "delivered" )
+
+Average Order Value = DIVIDE ( [Total Revenue], [Total Orders] )
+
+Total Items = COUNTROWS ( order_items )
+
+Average Items per Order = DIVIDE ( [Total Items], [Total Orders] )
+
+Late Orders =
+CALCULATE ( [Total Orders], orders[Delivery Status] = "Late" )
+
+Late Delivery Rate = DIVIDE ( [Late Orders], [Delivered Orders] )
+
+Average Delivery Days =
+CALCULATE (
+    AVERAGE ( orders[Delivery Days] ),
+    orders[order_delivered_customer_date] <> BLANK ()
+)
+
+Median Delivery Days =
+CALCULATE (
+    MEDIAN ( orders[Delivery Days] ),
+    orders[order_delivered_customer_date] <> BLANK ()
+)
+
+Average Review Score = AVERAGE ( reviews[review_score] )
+
+Five Star Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( reviews ), reviews[review_score] = 5 ),
+    COUNTROWS ( reviews )
+)
+
+Revenue MoM % =
+VAR CurrentMonth = [Total Revenue]
+VAR PreviousMonth =
+    CALCULATE ( [Total Revenue], DATEADD ( DimDate[Date], -1, MONTH ) )
+RETURN
+    DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth )
+
+Revenue YTD = TOTALYTD ( [Total Revenue], DimDate[Date] )
+
+Revenue Cumulative =
+CALCULATE ( [Total Revenue], FILTER ( ALLSELECTED ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) ) )
+
+Category Revenue Rank =
+RANKX ( ALL ( products[product_category_name_english] ), [Total Revenue], , DESC )
+
+Freight Share of Order Value =
+DIVIDE ( SUM ( order_items[freight_value] ), SUM ( order_items[price] ) + SUM ( order_items[freight_value] ) )

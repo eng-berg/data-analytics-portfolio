@@ -1,0 +1,19 @@
+# raw data (downloaded by src/download_data.py)
+**/data/raw/
+*.xlsx.tmp
+*.db
+*.sqlite
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

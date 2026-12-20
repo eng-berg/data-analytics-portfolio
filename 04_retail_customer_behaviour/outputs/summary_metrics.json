@@ -1,0 +1,28 @@
+{
+  "rows_read": 1067371,
+  "sales_lines": 1041671,
+  "cancellation_lines": 19494,
+  "date_range": [
+    "2009-12-01",
+    "2011-12-09"
+  ],
+  "gross_revenue_gbp": 20972968.14,
+  "cancelled_revenue_gbp": 1526667.86,
+  "net_revenue_gbp": 19446300.28,
+  "cancellation_rate_by_value": 0.0728,
+  "invoices": 40078,
+  "customers_identified": 5878,
+  "lines_without_customer_id": 236122,
+  "countries": 43,
+  "uk_revenue_share": 0.8521,
+  "peak_month": "2011-11",
+  "peak_month_revenue_gbp": 1509496.33,
+  "avg_order_value_gbp": 523.3,
+  "median_basket_items": 149.0,
+  "champions_pct_customers": 0.2198,
+  "champions_pct_revenue": 0.6812,
+  "top20pct_customers_revenue_share": 0.7724,
+  "month1_retention_median": 0.2063,
+  "best_day": "Thursday",
+  "best_hour": 12
+}

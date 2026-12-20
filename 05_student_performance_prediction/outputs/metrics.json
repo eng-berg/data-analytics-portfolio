@@ -1,0 +1,60 @@
+{
+  "dataset_rows": 10000,
+  "dataset_columns": 5,
+  "target": "Performance Index",
+  "features": [
+    "Hours Studied",
+    "Previous Scores",
+    "Extracurricular Activities",
+    "Sleep Hours",
+    "Sample Question Papers Practiced"
+  ],
+  "test_size": 2000,
+  "train_size": 8000,
+  "models": [
+    {
+      "model": "Linear Regression",
+      "r2_test": 0.989,
+      "rmse_test": 2.0206,
+      "mae_test": 1.6111,
+      "r2_cv_mean": 0.9887,
+      "r2_cv_std": 0.0003
+    },
+    {
+      "model": "Ridge Regression",
+      "r2_test": 0.989,
+      "rmse_test": 2.0207,
+      "mae_test": 1.6112,
+      "r2_cv_mean": 0.9887,
+      "r2_cv_std": 0.0003
+    },
+    {
+      "model": "Random Forest",
+      "r2_test": 0.9869,
+      "rmse_test": 2.202,
+      "mae_test": 1.7528,
+      "r2_cv_mean": 0.986,
+      "r2_cv_std": 0.0004
+    }
+  ],
+  "best_model": "Linear Regression",
+  "linear_regression_r2_test": 0.989,
+  "linear_regression_r2_cv": 0.9887,
+  "linear_regression_rmse": 2.0206,
+  "linear_regression_mae": 1.6111,
+  "intercept": 55.3115,
+  "coefficients_standardised": {
+    "Previous Scores": 17.6373,
+    "Hours Studied": 7.4013,
+    "Sleep Hours": 0.81,
+    "Sample Question Papers Practiced": 0.5488,
+    "Extracurricular Activities": 0.3043
+  },
+  "mean_performance_index": 55.225,
+  "performance_index_range": [
+    10.0,
+    100.0
+  ],
+  "correlation_hours_vs_performance": 0.3737,
+  "correlation_previous_scores_vs_performance": 0.9152
+}

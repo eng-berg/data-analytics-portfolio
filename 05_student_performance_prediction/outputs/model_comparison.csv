@@ -1,0 +1,4 @@
+model,r2_test,rmse_test,mae_test,r2_cv_mean,r2_cv_std
+Linear Regression,0.989,2.0206,1.6111,0.9887,0.0003
+Ridge Regression,0.989,2.0207,1.6112,0.9887,0.0003
+Random Forest,0.9869,2.202,1.7528,0.986,0.0004
